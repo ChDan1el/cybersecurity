@@ -1,25 +1,40 @@
 ## 1)Finding Flags - FLAG: crypto{y0ur_f1rst_fl4g}
 
+A flag está no próprio enunciado:
+
+<img width="1235" height="186" alt="{10BF6BC2-5F67-4E12-94A8-F08D4B0D275D}" src="https://github.com/user-attachments/assets/f5016066-ce9f-4ac4-ab54-a17e3ba09209" />
+
 ## 2)Great Snakes - FLAG: crypto{z3n_0f_pyth0n}
 
-## 3)ASCII - 
+Para conseguir a flag basta rodar o código python do enunciado:
+
+<img width="870" height="156" alt="{0F68F3AB-5D4D-4DD7-8997-5CA7286E3FC9}" src="https://github.com/user-attachments/assets/4d313f78-a787-4925-b34c-6bc302416382" />
+
+## 3)ASCII - FLAG: crypto{ASCII_pr1nt4bl3}
+
+Para poder decodificar os termos em ASCII da lista, uso a função chr() junto com o  `for`
+
 ```python
-numeros = [99, 114, 121, 112, 116, 111, 123, 65, 83, 67, 73, 73, 95, 112, 114, 49, 110, 116, 52, 98, 108, 51, 125]
+lista = [99, 114, 121, 112, 116, 111, 123, 65, 83, 67, 73, 73, 95, 112, 114, 49, 110, 116, 52, 98, 108, 51, 125]
 
-for x in numeros:
-    print(chr(x),end="")
+for i in lista:
+    print(chr(i),end="")
 ```
-## FLAG: crypto{ASCII_pr1nt4bl3}
 
-## 4) Hex
+## 4) Hex - FLAG: crypto{You_will_be_working_with_hex_strings_a_lot}
+
+Para decodificar a string em hexadecimal, uso a função `bytes.fromhex()`
+
 ```python
 string = "63727970746f7b596f755f77696c6c5f62655f776f726b696e675f776974685f6865785f737472696e67735f615f6c6f747d"
 
 print(bytes.fromhex(string))
 ```
-## FLAG: crypto{You_will_be_working_with_hex_strings_a_lot}
 
-## 5)  Base64
+## 5)  Base64 - FLAG: crypto/Base+64+Encoding+is+Web+Safe/
+
+Para essa string precisamos primeiro decodificar em hexadecimal e codificar em base64
+
 ```python
 import base64
 
@@ -27,17 +42,18 @@ string = "72bca9b68fc16ac7beeb8f849dca1d8a783e8acf9679bf9269f7bf"
 
 print(base64.b64encode(bytes.fromhex(string)))
 ```
-## FLAG: crypto/Base+64+Encoding+is+Web+Safe/
 
-## 6) Bytes and Big Integers
+## 6) Bytes and Big Integers - FLAG: crypto{3nc0d1n6_4ll_7h3_w4y_d0wn}
+
+Para podermos encontrar a flag, devemos usar a função `long_to_bytes()` para decodificar o hexadecimal
+
 ```python
 from Crypto.Util.number import *
 
 string = 11515195063862318899931685488813747395775516287289682636499965282714637259206269
 
-print(long_to_bytes(string))
+print(long_to_bytes(string)))
 ```
-## FLAG: crypto{3nc0d1n6_4ll_7h3_w4y_d0wn}
 
 ## 7) XOR Starter
 ```python
