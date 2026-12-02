@@ -160,3 +160,24 @@ O renderizador SVG, por sua vez, interpretou esse conteúdo como texto, fazendo 
 <img width="1500" height="306" alt="{0AB76AE5-F764-4871-88CA-31CE57DF6A1A}" src="https://github.com/user-attachments/assets/e65293c8-a3fb-4b18-9fb8-5cb29c97d5de" />
 
 ### 5) Blind XXE
+
+Blind XXE ocorre quando uma aplicação é vulnerável a XXE, mas não retorna o conteúdo das entidades externas na resposta HTTP.
+
+Diferentemente do XXE convencional, não conseguimos observar diretamente o resultado do processamento da entidade. Por isso, utilizamos interações externas para identificar a existência da vulnerabilidade.
+
+Essa técnica é chamada de Out-of-Band (OOB), pois utiliza um canal de comunicação diferente daquele da requisição original.
+
+Funcionamento da técnica
+
+Quando o parser XML resolve uma entidade externa associada a uma URL, o servidor pode realizar uma consulta DNS e uma requisição HTTP.
+
+<img width="839" height="603" alt="{C6B76D65-A326-48E9-9A7D-409EB1EDCCED}" src="https://github.com/user-attachments/assets/45375664-2c43-42a8-881c-4def2ba9add4" />
+
+
+## Exercicios: 
+
+[portswigger](https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-retrieve-files)
+
+[portswigger](https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-perform-ssrf)
+
+[cyberacademy](https://learn.cylabacademy.org/library/376?page=1&search=soap)
