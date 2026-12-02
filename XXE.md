@@ -111,6 +111,52 @@ E agora explorando a sequencia de diretorios `http://169.254.169.254/latest/...`
 
 ### 3) XInclude
 
+XInclude (XML Inclusions) é um recurso do XML que permite incorporar o conteúdo de outros arquivos ou documentos dentro de um documento XML.
+
+Nesse laboratório, a aplicação não envia diretamente um documento XML ao servidor. Ela envia parâmetros como productId e storeId, que são utilizados pelo backend na construção de um documento XML.
+
 <img width="1469" height="773" alt="{67207CD6-927D-421A-BFED-1B8C3013458E}" src="https://github.com/user-attachments/assets/9735e135-35c8-4dec-9e6a-966c364c2fcd" />
 
-# Terminar amanhã de manhã
+Como resultado, o conteúdo incorporado foi interpretado como um identificador de produto inválido e retornado na mensagem de erro da aplicação
+
+Payload: ```xml<foo xmlns:xi="http://www.w3.org/2001/XInclude">
+<xi:include parse="text" href="file:///etc/passwd"/></foo>```
+
+- foo: elemento XML de nome arbitrário.
+- xmlns:xi: declaração do namespace utilizado pelo XInclude.
+- xi:include: elemento responsável pela inclusão de conteúdo externo.
+- parse="text": indica que o conteúdo será interpretado como texto, e não como XML.
+- href: identifica o recurso externo.
+
+### 4) XXE via File Upload
+
+Alguns formatos de arquivos, como SVG e DOCX, utilizam XML em sua estrutura. Quando uma aplicação permite o upload desses arquivos, o servidor pode utilizar um parser XML para processar seu conteúdo.
+
+A vulnerabilidade ocorre quando esse parser permite a resolução de entidades externas sem as devidas restrições de segurança, possibilitando a exposição de informações internas do servidor.
+
+<img width="892" height="898" alt="{15FCABC9-46E9-46B2-9CCE-D584BFCA4CF2}" src="https://github.com/user-attachments/assets/abee5d92-b42b-43c3-b960-d4a272959792" />
+
+Arquivo .svg:
+
+```xml
+<?xml version="1.0" standalone="yes"?>
+<!DOCTYPE test [ <!ENTITY xxe SYSTEM "file:///etc/hostname" > ]>
+    <svg width="128px" height="128px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+        <text font-size="16" x="0" y="16">
+            &xxe;
+        </text>
+    </svg>
+```
+```xml
+- <!DOCTYPE test [ <!ENTITY xxe SYSTEM "file:///etc/hostname" > ]> -> Declara uma entidade externa chamada xxe,
+associada ao arquivo que armazena o nome do host.
+- &xxe; ->  Referencia a entidade anteriormente declarada.
+Durante o processamento do XML, essa referência é substituída pelo conteúdo obtido, que será exibido como texto na imagem SVG.
+```
+Durante o processamento da imagem, o parser XML resolveu a entidade externa e substituiu sua referência pelo conteúdo do arquivo.
+
+O renderizador SVG, por sua vez, interpretou esse conteúdo como texto, fazendo com que o hostname do servidor fosse exibido na imagem resultante.
+
+<img width="1500" height="306" alt="{0AB76AE5-F764-4871-88CA-31CE57DF6A1A}" src="https://github.com/user-attachments/assets/e65293c8-a3fb-4b18-9fb8-5cb29c97d5de" />
+
+### 5) Blind XXE
