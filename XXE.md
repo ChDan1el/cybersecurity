@@ -173,11 +173,14 @@ Quando o parser XML resolve uma entidade externa associada a uma URL, o servidor
 
 <img width="839" height="603" alt="{C6B76D65-A326-48E9-9A7D-409EB1EDCCED}" src="https://github.com/user-attachments/assets/45375664-2c43-42a8-881c-4def2ba9add4" />
 
+##### Para resolver os labs de Blind XXE precisa-se de burp pago
 
 ## Exercicios: 
 
-[portswigger](https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-retrieve-files)
+#### Básico: Portswigger
+[Retrieve files](https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-retrieve-files)
 
-[portswigger](https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-perform-ssrf)
+[XXE SSRF](https://portswigger.net/web-security/xxe/lab-exploiting-xxe-to-perform-ssrf)
 
+#### CTF:
 [cyberacademy](https://learn.cylabacademy.org/library/376?page=1&search=soap)
