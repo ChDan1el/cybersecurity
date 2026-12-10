@@ -149,5 +149,4 @@ O domínio `.test` é fictício e não representa um serviço OAST ativo. No Bli
 ## Referências
 
 - [PortSwigger — XXE](https://portswigger.net/web-security/xxe)
-- [PortSwigger — Blind XXE](https://portswigger.net/web-security/xxe/blind)
 - [Relatório XXE](https://github.com/ChDan1el/cybersecurity/blob/main/XXE.md)
